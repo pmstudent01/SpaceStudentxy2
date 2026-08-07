@@ -18,9 +18,13 @@ auth:
 scripts:
   - type: afterResponse
     code: |-
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
       pm.test("SafetyScore is a number", function () {
           var jsonData = pm.response.json();
-          pm.expect(jsonData.safetyScore).to.be.a('string');
+          pm.expect(jsonData.safetyScore).to.be.a('number');
+          pm.expect(jsonData.safetyScore).to.be.above(-1);
       });
     language: text/javascript
 order: 1000
