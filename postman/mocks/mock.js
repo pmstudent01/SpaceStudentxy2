@@ -36,7 +36,7 @@ const server = http.createServer((req, res) => {
           },
           "email": "alex.johnson@example.com"
         },
-        "safetyScore": 100,
+        "safetyScore": "100",
         "hardStops": 0,
         "speeding": 0,
         "nightDrives": 0,

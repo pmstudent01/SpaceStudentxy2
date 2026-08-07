@@ -18,8 +18,13 @@ auth:
 scripts:
   - type: afterResponse
     code: |-
-      pm.test("Status code is 200", function () {
-          pm.response.to.have.status(200);
+      const qa_workshop_package = pm.require('@postvehicle-enterprise-team-dc4800ca-c0ea-4810-9818-67f9dcff/qaworkshoppackage');
+      const jsonData = pm.response.json();
+      pm.test("VIN is valid", () => {
+          pm.expect(qa_workshop_package.isValidVIN(jsonData.vehicle.vin)).to.be.true;
       });
     language: text/javascript
+    packages:
+      "@postvehicle-enterprise-team-dc4800ca-c0ea-4810-9818-67f9dcff/qaworkshoppackage":
+        id: 019fd5e7-ae57-7e20-9759-eb9e2ff6a18d
 order: 2000
